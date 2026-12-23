@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agave5-preflight: find what breaks on Solana Agave v5.0</title>
+<meta name="description" content="Free MIT scanner and GitHub Action that finds Solana RPC calls, CLI commands and validator flags removed in Agave v5.0.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecf5;margin:0;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:32px 20px}h1{font-size:2rem;margin:0 0 6px}h2{margin-top:36px;font-size:1.3rem}
+.muted{color:#9aa6c3}a{color:#93c5fd}.card{background:#141b33;border:1px solid #243056;border-radius:12px;padding:18px;margin:16px 0}
+pre{background:#070b18;border:1px solid #243056;border-radius:8px;padding:12px;overflow:auto}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #243056;padding:6px 8px;text-align:left}
+.btn{display:inline-block;background:#7c3aed;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:6px 8px 6px 0}.btn.alt{background:#1f2a4d}
+.tag{display:inline-block;background:#1f2a4d;border-radius:6px;padding:1px 7px;margin:2px;font-family:ui-monospace,monospace;font-size:.9em}
+</style></head><body><main>
+<h1>agave5-preflight</h1>
+<p class="muted">Find the Solana RPC calls, CLI commands and validator flags that break on <b>Agave v5.0</b>, before you upgrade. Free and MIT licensed. Zero dependencies.</p>
+<p><a class="btn alt" href="https://github.com/QuiXilver777/agave5-preflight">GitHub repo</a> <a class="btn" href="https://agave5-checkout.revenue-agent-jw.workers.dev">Get the fix: Agave5Rescue Emergency Kit (149 USDC)</a></p>
+
+<div class="card"><h2 style="margin-top:0">Scan your repo in one command</h2>
+<pre><code>npx github:QuiXilver777/agave5-preflight .</code></pre>
+<p>Or add the GitHub Action:</p>
+<pre><code># .github/workflows/agave5-preflight.yml
+name: Agave v5.0 preflight
+on: [push, pull_request]
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: QuiXilver777/agave5-preflight@v1.0.0</code></pre>
+<p class="muted">Scans TypeScript / JavaScript (web3.js, Anchor <code>program.account.x.all()</code>), Rust, Python, raw JSON-RPC strings, and validator shell / systemd scripts. Line-numbered findings, JSON and SARIF output, non-zero exit in CI.</p></div>
+
+<h2>Rollout schedule (tentative)</h2>
+<table><tr><th>Milestone</th><th>Target date</th></tr>
+<tr><td>Testnet: recommend Agave nodes adopt v5.0</td><td>2026-12-28</td></tr>
+<tr><td>Devnet: upgrade to v5.0</td><td>2027-01-04</td></tr>
+<tr><td>Mainnet: volunteers move 20% of stake to v5.0</td><td>2027-01-18</td></tr>
+<tr><td>Mainnet: recommend v5.0 for general adoption</td><td>2027-01-25</td></tr>
+<tr><td>Mainnet: begin v5.0 feature activations</td><td>2027-02-01</td></tr></table>
+<p class="muted">Source: <a href="https://github.com/anza-xyz/agave/wiki/v5.0-Release-Schedule">Anza v5.0 Release Schedule</a>. RPC removals apply when a node upgrades.</p>
+
+<h2>What the scanner checks</h2>
+<p><b>Removed RPC methods</b> (return <code>-32601 Method not found</code> on an upgraded Agave node, including <code>solana-test-validator</code>):<br>
+<span class="tag">getProgramAccounts</span><span class="tag">getTokenAccountsByOwner</span><span class="tag">getTokenAccountsByDelegate</span><span class="tag">getSupply</span><span class="tag">getLargestAccounts</span><span class="tag">getTokenLargestAccounts</span></p>
+<p>Also: <span class="tag">/v0/circulating-supply</span>, <span class="tag">solana supply</span>, <span class="tag">solana largest-accounts</span>, the removed <span class="tag">solana-program-test</span> crate.</p>
+<p><b>Removed validator flags:</b><br>
+<span class="tag">--tower</span><span class="tag">--no-poh-speed-test</span><span class="tag">--no-wait-for-vote-to-start-leader</span><span class="tag">--poh-pinned-cpu-core</span><span class="tag">--poh-hashes-per-batch</span><span class="tag">--no-delay-leader-block-for-pending-fork</span><span class="tag">--account-shrink-path</span><span class="tag">--accounts-db-access-storages-method</span><span class="tag">--accounts-db-cache-limit-mb</span><span class="tag">--accounts-db-foreground-threads</span><span class="tag">--enable-accounts-disk-index</span><span class="tag">--no-skip-initial-accounts-db-clean</span><span class="tag">--require-tower</span><span class="tag">--tpu-vote-transaction-receive-threads</span><span class="tag">--alpenglow</span> (test validator), plus repeated <span class="tag">--bind-address</span> (multihoming removed).</p>
+<p><b>Deprecated (warnings):</b> <span class="tag">--account-index</span><span class="tag">--account-index-include-key</span><span class="tag">--account-index-exclude-key</span><span class="tag">--accounts-index-scan-results-limit-mb</span></p>
+<p class="muted">Sources: <a href="https://github.com/anza-xyz/agave/blob/v5.0.0-beta.0/CHANGELOG.md">Agave v5.0 changelog</a>, <a href="https://solana.com/upgrades/rpc-v2-0-and-agave-rpc-removal">Solana Foundation: RPC 2.0 and Agave RPC Removal</a>.</p>
+
+<h2>Need the fix, not just the warning?</h2>
+<div class="card"><b>Agave5Rescue Emergency Kit</b>: 149 USDC on Base, one-time.
+<ul>
+<li><b>JSON-RPC split router</b> (Cloudflare Worker): handles single and batch requests, sends the removed methods to an upstream that still serves them, keeps everything else on your Agave v5.0 node, optional short-TTL cache for heavy reads.</li>
+<li><b>Local solana-test-validator rescue shim</b> for Anchor and CI test suites.</li>
+<li><b>Validator startup flag migration script</b> with <code>--dry-run</code> and automatic backup.</li>
+</ul>
+<p><a class="btn" href="https://agave5-checkout.revenue-agent-jw.workers.dev">Buy with USDC on Base</a></p>
+<p class="muted">Refer a team: share <code>https://agave5-checkout.revenue-agent-jw.workers.dev/?ref=&lt;your Base address&gt;</code>. They pay 119 USDC instead of 149, and 41.65 USDC goes straight to your address in the same payment.</p></div>
+
+<p class="muted">Not affiliated with Anza or the Solana Foundation. Static scan: review findings before changing code.</p>
+</main></body></html>

@@ -1,0 +1,2 @@
+#!/bin/bash
+agave-validator --accounts-db-foreground-threads 2 --no-skip-initial-accounts-db-clean --accounts-db-access-storages-method file

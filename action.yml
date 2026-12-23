@@ -1,0 +1,86 @@
+name: "Agave v5.0 preflight"
+description: "Fail CI when a Solana codebase or validator startup script uses RPC methods, CLI subcommands, or validator flags removed in Agave v5.0."
+author: "QuiXilver777"
+branding:
+  icon: "alert-triangle"
+  color: "purple"
+inputs:
+  path:
+    description: "File or directory to scan (space-separated paths allowed)."
+    required: false
+    default: "."
+  validator-script:
+    description: "Optional validator startup script / systemd unit to scan as shell, regardless of extension."
+    required: false
+    default: ""
+  fail-on:
+    description: "Minimum severity that fails the job: error, warning, note, or none."
+    required: false
+    default: "error"
+  sarif-file:
+    description: "Where to write the SARIF report (upload it with github/codeql-action/upload-sarif). Empty disables."
+    required: false
+    default: "agave5-preflight.sarif"
+  include-planned:
+    description: "Also report (as notes) read methods Solana Foundation says are planned to move to RPC 2.0."
+    required: false
+    default: "false"
+outputs:
+  errors:
+    description: "Number of error-level findings."
+    value: ${{ steps.scan.outputs.errors }}
+  warnings:
+    description: "Number of warning-level findings."
+    value: ${{ steps.scan.outputs.warnings }}
+  sarif-file:
+    description: "Path of the SARIF report, if written."
+    value: ${{ steps.scan.outputs.sarif }}
+runs:
+  using: "composite"
+  steps:
+    - name: Run agave5-preflight
+      id: scan
+      shell: bash
+      env:
+        A5_PATH: ${{ inputs.path }}
+        A5_VALIDATOR_SCRIPT: ${{ inputs.validator-script }}
+        A5_FAIL_ON: ${{ inputs.fail-on }}
+        A5_SARIF: ${{ inputs.sarif-file }}
+        A5_PLANNED: ${{ inputs.include-planned }}
+        A5_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -uo pipefail
+        if ! command -v node >/dev/null 2>&1; then
+          echo "::error::agave5-preflight needs Node.js 18+ on the runner (GitHub-hosted runners include it; otherwise add actions/setup-node)."
+          exit 2
+        fi
+        args=()
+        for p in $A5_PATH; do args+=("$p"); done
+        [ -n "$A5_VALIDATOR_SCRIPT" ] && args+=(--validator-script "$A5_VALIDATOR_SCRIPT")
+        [ "$A5_PLANNED" = "true" ] && args+=(--include-planned)
+        node "$A5_ACTION_PATH/bin/agave5-preflight.mjs" "${args[@]}" --fail-on "$A5_FAIL_ON" --no-color
+        code=$?
+        node "$A5_ACTION_PATH/bin/agave5-preflight.mjs" "${args[@]}" --fail-on none --format json --output agave5-preflight.json >/dev/null
+        if [ -n "$A5_SARIF" ]; then
+          node "$A5_ACTION_PATH/bin/agave5-preflight.mjs" "${args[@]}" --fail-on none --sarif --output "$A5_SARIF" >/dev/null
+          echo "sarif=$A5_SARIF" >> "$GITHUB_OUTPUT"
+        fi
+        errors=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("agave5-preflight.json","utf8")).summary.error)')
+        warnings=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("agave5-preflight.json","utf8")).summary.warning)')
+        echo "errors=$errors" >> "$GITHUB_OUTPUT"
+        echo "warnings=$warnings" >> "$GITHUB_OUTPUT"
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          {
+            echo "### agave5-preflight"
+            echo ""
+            echo "Errors: **$errors**, warnings: **$warnings**"
+            echo ""
+            echo '```'
+            node "$A5_ACTION_PATH/bin/agave5-preflight.mjs" "${args[@]}" --fail-on none --no-color || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi
+        if [ "$errors" != "0" ]; then
+          node -e 'for (const f of JSON.parse(require("fs").readFileSync("agave5-preflight.json","utf8")).findings) if (f.severity==="error") console.log("::error file="+f.file+",line="+f.line+",col="+f.column+"::"+f.ruleId+": "+f.message)'
+        fi
+        exit $code

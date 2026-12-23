@@ -1,0 +1,38 @@
+{
+  "name": "agave5-preflight",
+  "version": "1.0.0",
+  "description": "Scan Solana TypeScript/JavaScript, Rust, Python and Anchor codebases and validator startup scripts for RPC methods, CLI subcommands and validator flags removed in Agave v5.0.",
+  "type": "module",
+  "bin": {
+    "agave5-preflight": "bin/agave5-preflight.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/scanner.test.mjs"
+  },
+  "keywords": [
+    "solana",
+    "agave",
+    "agave-v5",
+    "rpc",
+    "migration",
+    "validator",
+    "anchor",
+    "lint"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuiXilver777/agave5-preflight.git"
+  },
+  "homepage": "https://quixilver777.github.io/agave5-preflight/"
+}

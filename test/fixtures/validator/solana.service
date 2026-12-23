@@ -1,0 +1,4 @@
+[Unit]
+Description=Solana Validator
+[Service]
+ExecStart=/home/sol/bin/agave-validator --identity /home/sol/validator-keypair.json --no-wait-for-vote-to-start-leader --poh-hashes-per-batch 1000 --no-delay-leader-block-for-pending-fork --accounts-db-cache-limit-mb 1000 --enable-accounts-disk-index --tpu-vote-transaction-receive-threads 2 --account-shrink-path /mnt/shrink --bind-address=1.2.3.4,5.6.7.8
