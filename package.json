@@ -17,7 +17,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/scanner.test.mjs"
+    "test": "node --test test/scanner.test.mjs test/browser-demo.test.mjs"
   },
   "keywords": [
     "solana",
