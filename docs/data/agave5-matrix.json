@@ -1,0 +1,1020 @@
+{
+  "title": "Agave v5.0 public compatibility matrix",
+  "tool": "agave5-preflight",
+  "toolVersion": "1.0.0",
+  "toolUrl": "https://github.com/QuiXilver777/agave5-preflight/releases/tag/v1.0.0",
+  "generatedAtUtc": "2026-12-23T22:38:04Z",
+  "scanDateUtc": "2026-12-23",
+  "method": "Read-only static scan: each public repo was shallow-cloned (depth 1) at its default-branch HEAD and scanned locally with the unmodified agave5-preflight v1.0.0 CLI (default options: comment lines ignored). No issues, PRs or comments were opened on any scanned repository.",
+  "caveat": "Static pattern matching. A finding means the repo's source mentions an RPC method, CLI subcommand, crate or validator flag removed in Agave v5.0 (for example in an RPC client implementation, a test, or a server that still serves the method); it does not by itself prove the project breaks. Clean means no match in scanned file types. Review findings before changing code.",
+  "summary": {
+    "reposScanned": 39,
+    "reposWithFindings": 29,
+    "reposClean": 10,
+    "totalFindings": 1132,
+    "totalScannedFiles": 39724,
+    "ruleTotals": {
+      "rpc/getProgramAccounts": 429,
+      "rust/solana-program-test": 241,
+      "rpc/getTokenAccountsByOwner": 163,
+      "rpc/getSupply": 88,
+      "rpc/getTokenAccountsByDelegate": 83,
+      "rpc/getTokenLargestAccounts": 74,
+      "rpc/getLargestAccounts": 40,
+      "anchor/account-all": 6,
+      "flag--no-poh-speed-test": 3,
+      "flag--no-wait-for-vote-to-start-leader": 2,
+      "flag/--bind-address-multihoming": 2,
+      "flag--account-index-exclude-key": 1
+    }
+  },
+  "schedule": {
+    "Testnet: recommend Agave nodes adopt v5.0": "2026-12-28",
+    "Mainnet: recommend v5.0 for general adoption": "2027-01-25"
+  },
+  "repos": [
+    {
+      "repo": "otter-sec/anchor",
+      "url": "https://github.com/otter-sec/anchor",
+      "stars": 5176,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+      "commitUrl": "https://github.com/otter-sec/anchor/tree/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+      "scannedFiles": 1393,
+      "findingsCount": 4,
+      "errors": 4,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rust/solana-program-test"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 2,
+        "rust/solana-program-test": 2
+      },
+      "filesWithFindings": 4,
+      "status": "Findings"
+    },
+    {
+      "repo": "solana-foundation/solana-web3.js",
+      "url": "https://github.com/solana-foundation/solana-web3.js",
+      "stars": 2781,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "aa1967d44cc0d9c51861c2b51c2c3d6abd9a8377",
+      "commitUrl": "https://github.com/solana-foundation/solana-web3.js/tree/aa1967d44cc0d9c51861c2b51c2c3d6abd9a8377",
+      "scannedFiles": 246,
+      "findingsCount": 82,
+      "errors": 82,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getLargestAccounts",
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenAccountsByDelegate",
+        "rpc/getTokenAccountsByOwner",
+        "rpc/getTokenLargestAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getLargestAccounts": 6,
+        "rpc/getProgramAccounts": 28,
+        "rpc/getSupply": 11,
+        "rpc/getTokenAccountsByDelegate": 8,
+        "rpc/getTokenAccountsByOwner": 15,
+        "rpc/getTokenLargestAccounts": 14
+      },
+      "filesWithFindings": 2,
+      "status": "Findings"
+    },
+    {
+      "repo": "warp-id/solana-trading-bot",
+      "url": "https://github.com/warp-id/solana-trading-bot",
+      "stars": 2356,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "4c9304ace338544b1295d6dd11772f5661f9d250",
+      "commitUrl": "https://github.com/warp-id/solana-trading-bot/tree/4c9304ace338544b1295d6dd11772f5661f9d250",
+      "scannedFiles": 30,
+      "findingsCount": 1,
+      "errors": 1,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 1
+      },
+      "filesWithFindings": 1,
+      "status": "Findings"
+    },
+    {
+      "repo": "anza-xyz/wallet-adapter",
+      "url": "https://github.com/anza-xyz/wallet-adapter",
+      "stars": 2037,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "3663416165b9a1af734c451e588b40cacd7091c1",
+      "commitUrl": "https://github.com/anza-xyz/wallet-adapter/tree/3663416165b9a1af734c451e588b40cacd7091c1",
+      "scannedFiles": 334,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    },
+    {
+      "repo": "sendaifun/solana-agent-kit",
+      "url": "https://github.com/sendaifun/solana-agent-kit",
+      "stars": 1793,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "v2",
+      "scannedCommit": "1254fe550872ee48d42f168fc8ca854c87ab6eff",
+      "commitUrl": "https://github.com/sendaifun/solana-agent-kit/tree/1254fe550872ee48d42f168fc8ca854c87ab6eff",
+      "scannedFiles": 1097,
+      "findingsCount": 4,
+      "errors": 4,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getTokenAccountsByOwner"
+      ],
+      "ruleCounts": {
+        "rpc/getTokenAccountsByOwner": 4
+      },
+      "filesWithFindings": 4,
+      "status": "Findings"
+    },
+    {
+      "repo": "solana-foundation/solana-go",
+      "url": "https://github.com/solana-foundation/solana-go",
+      "stars": 1587,
+      "language": "Go",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "4f34c4daa22a71a1a7976431342e0d5b1f2706b1",
+      "commitUrl": "https://github.com/solana-foundation/solana-go/tree/4f34c4daa22a71a1a7976431342e0d5b1f2706b1",
+      "scannedFiles": 780,
+      "findingsCount": 23,
+      "errors": 23,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getLargestAccounts",
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenAccountsByDelegate",
+        "rpc/getTokenAccountsByOwner",
+        "rpc/getTokenLargestAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getLargestAccounts": 3,
+        "rpc/getProgramAccounts": 6,
+        "rpc/getSupply": 5,
+        "rpc/getTokenAccountsByDelegate": 3,
+        "rpc/getTokenAccountsByOwner": 4,
+        "rpc/getTokenLargestAccounts": 2
+      },
+      "filesWithFindings": 9,
+      "status": "Findings"
+    },
+    {
+      "repo": "firedancer-io/firedancer",
+      "url": "https://github.com/firedancer-io/firedancer",
+      "stars": 1586,
+      "language": "C",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "7deadde8fcbaf48d44f5d85ea0fb61ad55d340df",
+      "commitUrl": "https://github.com/firedancer-io/firedancer/tree/7deadde8fcbaf48d44f5d85ea0fb61ad55d340df",
+      "scannedFiles": 262,
+      "findingsCount": 5,
+      "errors": 5,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "flag--no-poh-speed-test",
+        "flag--no-wait-for-vote-to-start-leader"
+      ],
+      "ruleCounts": {
+        "flag--no-poh-speed-test": 3,
+        "flag--no-wait-for-vote-to-start-leader": 2
+      },
+      "filesWithFindings": 2,
+      "status": "Findings"
+    },
+    {
+      "repo": "michaelhly/solana-py",
+      "url": "https://github.com/michaelhly/solana-py",
+      "stars": 1448,
+      "language": "Python",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "188788e9a43cba072f15a139a2d083a0d10b2734",
+      "commitUrl": "https://github.com/michaelhly/solana-py/tree/188788e9a43cba072f15a139a2d083a0d10b2734",
+      "scannedFiles": 64,
+      "findingsCount": 28,
+      "errors": 28,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getLargestAccounts",
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenAccountsByDelegate",
+        "rpc/getTokenAccountsByOwner",
+        "rpc/getTokenLargestAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getLargestAccounts": 5,
+        "rpc/getProgramAccounts": 6,
+        "rpc/getSupply": 3,
+        "rpc/getTokenAccountsByDelegate": 5,
+        "rpc/getTokenAccountsByOwner": 7,
+        "rpc/getTokenLargestAccounts": 2
+      },
+      "filesWithFindings": 5,
+      "status": "Findings"
+    },
+    {
+      "repo": "solana-foundation/program-examples",
+      "url": "https://github.com/solana-foundation/program-examples",
+      "stars": 1438,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "dbda10716155e8a00ca2023d8660c32035bf17c4",
+      "commitUrl": "https://github.com/solana-foundation/program-examples/tree/dbda10716155e8a00ca2023d8660c32035bf17c4",
+      "scannedFiles": 1112,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    },
+    {
+      "repo": "chainstacklabs/pumpfun-bonkfun-bot",
+      "url": "https://github.com/chainstacklabs/pumpfun-bonkfun-bot",
+      "stars": 1127,
+      "language": "Python",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "f09189fa3c903119db724cd2e2261b0515c3f189",
+      "commitUrl": "https://github.com/chainstacklabs/pumpfun-bonkfun-bot/tree/f09189fa3c903119db724cd2e2261b0515c3f189",
+      "scannedFiles": 269,
+      "findingsCount": 24,
+      "errors": 24,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getTokenAccountsByOwner",
+        "rpc/getTokenLargestAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 16,
+        "rpc/getTokenAccountsByOwner": 6,
+        "rpc/getTokenLargestAccounts": 2
+      },
+      "filesWithFindings": 17,
+      "status": "Findings"
+    },
+    {
+      "repo": "rpcpool/yellowstone-grpc",
+      "url": "https://github.com/rpcpool/yellowstone-grpc",
+      "stars": 1032,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+      "commitUrl": "https://github.com/rpcpool/yellowstone-grpc/tree/1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+      "scannedFiles": 174,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    },
+    {
+      "repo": "solana-playground/solana-playground",
+      "url": "https://github.com/solana-playground/solana-playground",
+      "stars": 986,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "2a8bdb48815e8db912ade5c4de532d6ffba07391",
+      "commitUrl": "https://github.com/solana-playground/solana-playground/tree/2a8bdb48815e8db912ade5c4de532d6ffba07391",
+      "scannedFiles": 1380,
+      "findingsCount": 24,
+      "errors": 24,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getLargestAccounts",
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenAccountsByDelegate",
+        "rpc/getTokenAccountsByOwner",
+        "rpc/getTokenLargestAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getLargestAccounts": 4,
+        "rpc/getProgramAccounts": 6,
+        "rpc/getSupply": 2,
+        "rpc/getTokenAccountsByDelegate": 2,
+        "rpc/getTokenAccountsByOwner": 8,
+        "rpc/getTokenLargestAccounts": 2
+      },
+      "filesWithFindings": 13,
+      "status": "Findings"
+    },
+    {
+      "repo": "anza-xyz/pinocchio",
+      "url": "https://github.com/anza-xyz/pinocchio",
+      "stars": 984,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "545b17efcbc2552e4e64127c38ef65b73de7f249",
+      "commitUrl": "https://github.com/anza-xyz/pinocchio/tree/545b17efcbc2552e4e64127c38ef65b73de7f249",
+      "scannedFiles": 183,
+      "findingsCount": 2,
+      "errors": 2,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getSupply"
+      ],
+      "ruleCounts": {
+        "rpc/getSupply": 2
+      },
+      "filesWithFindings": 2,
+      "status": "Findings"
+    },
+    {
+      "repo": "solana-foundation/explorer",
+      "url": "https://github.com/solana-foundation/explorer",
+      "stars": 900,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "0af6482b7c70defde8d6a2aca190ccc4def98731",
+      "commitUrl": "https://github.com/solana-foundation/explorer/tree/0af6482b7c70defde8d6a2aca190ccc4def98731",
+      "scannedFiles": 3052,
+      "findingsCount": 49,
+      "errors": 49,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenAccountsByOwner"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 12,
+        "rpc/getSupply": 27,
+        "rpc/getTokenAccountsByOwner": 10
+      },
+      "filesWithFindings": 16,
+      "status": "Findings"
+    },
+    {
+      "repo": "regolith-labs/ore",
+      "url": "https://github.com/regolith-labs/ore",
+      "stars": 835,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "0dcb5c73efff8aecffccbcdfbc04d59faafb671c",
+      "commitUrl": "https://github.com/regolith-labs/ore/tree/0dcb5c73efff8aecffccbcdfbc04d59faafb671c",
+      "scannedFiles": 37,
+      "findingsCount": 12,
+      "errors": 12,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getSupply"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 7,
+        "rpc/getSupply": 5
+      },
+      "filesWithFindings": 4,
+      "status": "Findings"
+    },
+    {
+      "repo": "jito-foundation/jito-solana",
+      "url": "https://github.com/jito-foundation/jito-solana",
+      "stars": 768,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "d78ce92186f27c607db3b1d8675fa458f7786560",
+      "commitUrl": "https://github.com/jito-foundation/jito-solana/tree/d78ce92186f27c607db3b1d8675fa458f7786560",
+      "scannedFiles": 1694,
+      "findingsCount": 99,
+      "errors": 98,
+      "warnings": 1,
+      "notes": 0,
+      "matchedRuleIds": [
+        "flag--account-index-exclude-key",
+        "flag/--bind-address-multihoming",
+        "rpc/getLargestAccounts",
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenAccountsByDelegate",
+        "rpc/getTokenAccountsByOwner",
+        "rpc/getTokenLargestAccounts",
+        "rust/solana-program-test"
+      ],
+      "ruleCounts": {
+        "flag--account-index-exclude-key": 1,
+        "flag/--bind-address-multihoming": 1,
+        "rpc/getLargestAccounts": 5,
+        "rpc/getProgramAccounts": 36,
+        "rpc/getSupply": 8,
+        "rpc/getTokenAccountsByDelegate": 10,
+        "rpc/getTokenAccountsByOwner": 9,
+        "rpc/getTokenLargestAccounts": 10,
+        "rust/solana-program-test": 19
+      },
+      "filesWithFindings": 21,
+      "status": "Findings"
+    },
+    {
+      "repo": "solana-developers/developer-bootcamp-2024",
+      "url": "https://github.com/solana-developers/developer-bootcamp-2024",
+      "stars": 740,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "facefbd78860bfc16eeb0d6a3686e010bd19ddfa",
+      "commitUrl": "https://github.com/solana-developers/developer-bootcamp-2024/tree/facefbd78860bfc16eeb0d6a3686e010bd19ddfa",
+      "scannedFiles": 449,
+      "findingsCount": 17,
+      "errors": 17,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "anchor/account-all",
+        "rpc/getTokenAccountsByOwner"
+      ],
+      "ruleCounts": {
+        "anchor/account-all": 6,
+        "rpc/getTokenAccountsByOwner": 11
+      },
+      "filesWithFindings": 10,
+      "status": "Findings"
+    },
+    {
+      "repo": "samuelvanderwaal/metaboss",
+      "url": "https://github.com/samuelvanderwaal/metaboss",
+      "stars": 715,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "923db032dd2f041495efdcf16a05457286093c5e",
+      "commitUrl": "https://github.com/samuelvanderwaal/metaboss/tree/923db032dd2f041495efdcf16a05457286093c5e",
+      "scannedFiles": 92,
+      "findingsCount": 8,
+      "errors": 8,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getTokenLargestAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 5,
+        "rpc/getTokenLargestAccounts": 3
+      },
+      "filesWithFindings": 3,
+      "status": "Findings"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "url": "https://github.com/anza-xyz/kit",
+      "stars": 707,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "68a76502621c7a18106eef1395e23440fef681d2",
+      "commitUrl": "https://github.com/anza-xyz/kit/tree/68a76502621c7a18106eef1395e23440fef681d2",
+      "scannedFiles": 1757,
+      "findingsCount": 235,
+      "errors": 235,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getLargestAccounts",
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenAccountsByDelegate",
+        "rpc/getTokenAccountsByOwner",
+        "rpc/getTokenLargestAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getLargestAccounts": 10,
+        "rpc/getProgramAccounts": 157,
+        "rpc/getSupply": 12,
+        "rpc/getTokenAccountsByDelegate": 24,
+        "rpc/getTokenAccountsByOwner": 24,
+        "rpc/getTokenLargestAccounts": 8
+      },
+      "filesWithFindings": 31,
+      "status": "Findings"
+    },
+    {
+      "repo": "coral-xyz/sealevel-attacks",
+      "url": "https://github.com/coral-xyz/sealevel-attacks",
+      "stars": 671,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "24555d044802db4022112a94d6d70e74291a4b6d",
+      "commitUrl": "https://github.com/coral-xyz/sealevel-attacks/tree/24555d044802db4022112a94d6d70e74291a4b6d",
+      "scannedFiles": 112,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    },
+    {
+      "repo": "solana-foundation/create-solana-dapp",
+      "url": "https://github.com/solana-foundation/create-solana-dapp",
+      "stars": 659,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "ce2ccb956038d8930ca9fca22fe738d09f065ff4",
+      "commitUrl": "https://github.com/solana-foundation/create-solana-dapp/tree/ce2ccb956038d8930ca9fca22fe738d09f065ff4",
+      "scannedFiles": 108,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    },
+    {
+      "repo": "sevenlabs-hq/carbon",
+      "url": "https://github.com/sevenlabs-hq/carbon",
+      "stars": 650,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "b16c0331bc9eb16345f4646bdd4feef9d528e46c",
+      "commitUrl": "https://github.com/sevenlabs-hq/carbon/tree/b16c0331bc9eb16345f4646bdd4feef9d528e46c",
+      "scannedFiles": 12233,
+      "findingsCount": 1,
+      "errors": 1,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 1
+      },
+      "filesWithFindings": 1,
+      "status": "Findings"
+    },
+    {
+      "repo": "metaplex-foundation/metaplex-program-library",
+      "url": "https://github.com/metaplex-foundation/metaplex-program-library",
+      "stars": 645,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "59d2fc725f2006607cba45f1077de5085b4db450",
+      "commitUrl": "https://github.com/metaplex-foundation/metaplex-program-library/tree/59d2fc725f2006607cba45f1077de5085b4db450",
+      "scannedFiles": 581,
+      "findingsCount": 147,
+      "errors": 147,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenLargestAccounts",
+        "rust/solana-program-test"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 6,
+        "rpc/getSupply": 3,
+        "rpc/getTokenLargestAccounts": 2,
+        "rust/solana-program-test": 136
+      },
+      "filesWithFindings": 82,
+      "status": "Findings"
+    },
+    {
+      "repo": "solana-foundation/surfpool",
+      "url": "https://github.com/solana-foundation/surfpool",
+      "stars": 630,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "da7dbcd8d5d6106fcac009b4cc1c466785e5ff6b",
+      "commitUrl": "https://github.com/solana-foundation/surfpool/tree/da7dbcd8d5d6106fcac009b4cc1c466785e5ff6b",
+      "scannedFiles": 310,
+      "findingsCount": 137,
+      "errors": 137,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getLargestAccounts",
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenAccountsByDelegate",
+        "rpc/getTokenAccountsByOwner",
+        "rpc/getTokenLargestAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getLargestAccounts": 4,
+        "rpc/getProgramAccounts": 50,
+        "rpc/getSupply": 3,
+        "rpc/getTokenAccountsByDelegate": 28,
+        "rpc/getTokenAccountsByOwner": 27,
+        "rpc/getTokenLargestAccounts": 25
+      },
+      "filesWithFindings": 27,
+      "status": "Findings"
+    },
+    {
+      "repo": "orca-so/whirlpools",
+      "url": "https://github.com/orca-so/whirlpools",
+      "stars": 576,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+      "commitUrl": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+      "scannedFiles": 1032,
+      "findingsCount": 17,
+      "errors": 17,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getTokenAccountsByOwner"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 4,
+        "rpc/getTokenAccountsByOwner": 13
+      },
+      "filesWithFindings": 9,
+      "status": "Findings"
+    },
+    {
+      "repo": "blocto/solana-go-sdk",
+      "url": "https://github.com/blocto/solana-go-sdk",
+      "stars": 479,
+      "language": "Go",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "d16de8ddcdda9c8bd94ad91dcd187f9b9864280d",
+      "commitUrl": "https://github.com/blocto/solana-go-sdk/tree/d16de8ddcdda9c8bd94ad91dcd187f9b9864280d",
+      "scannedFiles": 325,
+      "findingsCount": 19,
+      "errors": 19,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getTokenAccountsByOwner"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 9,
+        "rpc/getTokenAccountsByOwner": 10
+      },
+      "filesWithFindings": 5,
+      "status": "Findings"
+    },
+    {
+      "repo": "codama-idl/codama",
+      "url": "https://github.com/codama-idl/codama",
+      "stars": 477,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "1.x",
+      "scannedCommit": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b",
+      "commitUrl": "https://github.com/codama-idl/codama/tree/2b8b0e4cc4f5bce442f8977853d17d12c2453e0b",
+      "scannedFiles": 1616,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    },
+    {
+      "repo": "kevinheavey/solders",
+      "url": "https://github.com/kevinheavey/solders",
+      "stars": 454,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "d16a99f1abc4c6be029825ac1a4e569d65d1a6b6",
+      "commitUrl": "https://github.com/kevinheavey/solders/tree/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6",
+      "scannedFiles": 221,
+      "findingsCount": 7,
+      "errors": 7,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getSupply"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 6,
+        "rpc/getSupply": 1
+      },
+      "filesWithFindings": 4,
+      "status": "Findings"
+    },
+    {
+      "repo": "gillsdk/gill",
+      "url": "https://github.com/gillsdk/gill",
+      "stars": 414,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "b17bcf581a20dcfb2a7f2c3aa0efa0281542609d",
+      "commitUrl": "https://github.com/gillsdk/gill/tree/b17bcf581a20dcfb2a7f2c3aa0efa0281542609d",
+      "scannedFiles": 333,
+      "findingsCount": 10,
+      "errors": 10,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getTokenAccountsByOwner"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 3,
+        "rpc/getTokenAccountsByOwner": 7
+      },
+      "filesWithFindings": 3,
+      "status": "Findings"
+    },
+    {
+      "repo": "Ackee-Blockchain/trident",
+      "url": "https://github.com/Ackee-Blockchain/trident",
+      "stars": 410,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "053656638bfcbbd7951799f3a6b81f85cf55fac0",
+      "commitUrl": "https://github.com/Ackee-Blockchain/trident/tree/053656638bfcbbd7951799f3a6b81f85cf55fac0",
+      "scannedFiles": 273,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    },
+    {
+      "repo": "bmresearch/Solnet",
+      "url": "https://github.com/bmresearch/Solnet",
+      "stars": 389,
+      "language": "C#",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "13c4487264f2616b489ee9d500b916354c772ac3",
+      "commitUrl": "https://github.com/bmresearch/Solnet/tree/13c4487264f2616b489ee9d500b916354c772ac3",
+      "scannedFiles": 565,
+      "findingsCount": 27,
+      "errors": 27,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getLargestAccounts",
+        "rpc/getProgramAccounts",
+        "rpc/getSupply",
+        "rpc/getTokenAccountsByDelegate",
+        "rpc/getTokenAccountsByOwner",
+        "rpc/getTokenLargestAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getLargestAccounts": 3,
+        "rpc/getProgramAccounts": 8,
+        "rpc/getSupply": 3,
+        "rpc/getTokenAccountsByDelegate": 3,
+        "rpc/getTokenAccountsByOwner": 6,
+        "rpc/getTokenLargestAccounts": 4
+      },
+      "filesWithFindings": 20,
+      "status": "Findings"
+    },
+    {
+      "repo": "raydium-io/raydium-sdk-V2",
+      "url": "https://github.com/raydium-io/raydium-sdk-V2",
+      "stars": 356,
+      "language": "TypeScript",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+      "commitUrl": "https://github.com/raydium-io/raydium-sdk-V2/tree/50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+      "scannedFiles": 139,
+      "findingsCount": 7,
+      "errors": 7,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts",
+        "rpc/getTokenAccountsByOwner"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 5,
+        "rpc/getTokenAccountsByOwner": 2
+      },
+      "filesWithFindings": 3,
+      "status": "Findings"
+    },
+    {
+      "repo": "Lightprotocol/light-protocol",
+      "url": "https://github.com/Lightprotocol/light-protocol",
+      "stars": 341,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "commitUrl": "https://github.com/Lightprotocol/light-protocol/tree/bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "scannedFiles": 2594,
+      "findingsCount": 38,
+      "errors": 38,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "flag/--bind-address-multihoming",
+        "rpc/getProgramAccounts",
+        "rust/solana-program-test"
+      ],
+      "ruleCounts": {
+        "flag/--bind-address-multihoming": 1,
+        "rpc/getProgramAccounts": 22,
+        "rust/solana-program-test": 15
+      },
+      "filesWithFindings": 19,
+      "status": "Findings"
+    },
+    {
+      "repo": "blockworks-foundation/lite-rpc",
+      "url": "https://github.com/blockworks-foundation/lite-rpc",
+      "stars": 339,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "325dfe5a229a14370bfb6ab05f41796e3e016a69",
+      "commitUrl": "https://github.com/blockworks-foundation/lite-rpc/tree/325dfe5a229a14370bfb6ab05f41796e3e016a69",
+      "scannedFiles": 233,
+      "findingsCount": 32,
+      "errors": 32,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 32
+      },
+      "filesWithFindings": 7,
+      "status": "Findings"
+    },
+    {
+      "repo": "gagliardetto/anchor-go",
+      "url": "https://github.com/gagliardetto/anchor-go",
+      "stars": 297,
+      "language": "Go",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "85e63d2061fb18c62dd572cb7afac012c9287279",
+      "commitUrl": "https://github.com/gagliardetto/anchor-go/tree/85e63d2061fb18c62dd572cb7afac012c9287279",
+      "scannedFiles": 2527,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    },
+    {
+      "repo": "kevinheavey/anchorpy",
+      "url": "https://github.com/kevinheavey/anchorpy",
+      "stars": 279,
+      "language": "Python",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "8d36e883421fb6638c57d845b264d3aa599e97b2",
+      "commitUrl": "https://github.com/kevinheavey/anchorpy/tree/8d36e883421fb6638c57d845b264d3aa599e97b2",
+      "scannedFiles": 188,
+      "findingsCount": 1,
+      "errors": 1,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getProgramAccounts"
+      ],
+      "ruleCounts": {
+        "rpc/getProgramAccounts": 1
+      },
+      "filesWithFindings": 1,
+      "status": "Findings"
+    },
+    {
+      "repo": "anza-xyz/solana-sdk",
+      "url": "https://github.com/anza-xyz/solana-sdk",
+      "stars": 270,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "master",
+      "scannedCommit": "939e8246440cd3ea9544f4df40f06d1f6dfa9ea9",
+      "commitUrl": "https://github.com/anza-xyz/solana-sdk/tree/939e8246440cd3ea9544f4df40f06d1f6dfa9ea9",
+      "scannedFiles": 555,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    },
+    {
+      "repo": "metaplex-foundation/mpl-token-metadata",
+      "url": "https://github.com/metaplex-foundation/mpl-token-metadata",
+      "stars": 256,
+      "language": "Rust",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "99fe7d181c73bb659d24002945cf4f01a6a5b216",
+      "commitUrl": "https://github.com/metaplex-foundation/mpl-token-metadata/tree/99fe7d181c73bb659d24002945cf4f01a6a5b216",
+      "scannedFiles": 1031,
+      "findingsCount": 72,
+      "errors": 72,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [
+        "rpc/getSupply",
+        "rust/solana-program-test"
+      ],
+      "ruleCounts": {
+        "rpc/getSupply": 3,
+        "rust/solana-program-test": 69
+      },
+      "filesWithFindings": 51,
+      "status": "Findings"
+    },
+    {
+      "repo": "magicblock-labs/Solana.Unity-SDK",
+      "url": "https://github.com/magicblock-labs/Solana.Unity-SDK",
+      "stars": 202,
+      "language": "C#",
+      "archived": false,
+      "defaultBranch": "main",
+      "scannedCommit": "bd0d30f648ed2368c0775e8c2eecd578eb6e4999",
+      "commitUrl": "https://github.com/magicblock-labs/Solana.Unity-SDK/tree/bd0d30f648ed2368c0775e8c2eecd578eb6e4999",
+      "scannedFiles": 343,
+      "findingsCount": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "matchedRuleIds": [],
+      "ruleCounts": {},
+      "filesWithFindings": 0,
+      "status": "Clean"
+    }
+  ]
+}
