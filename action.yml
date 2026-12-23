@@ -58,8 +58,8 @@ runs:
         for p in $A5_PATH; do args+=("$p"); done
         [ -n "$A5_VALIDATOR_SCRIPT" ] && args+=(--validator-script "$A5_VALIDATOR_SCRIPT")
         [ "$A5_PLANNED" = "true" ] && args+=(--include-planned)
-        node "$A5_ACTION_PATH/bin/agave5-preflight.mjs" "${args[@]}" --fail-on "$A5_FAIL_ON" --no-color
-        code=$?
+        code=0
+        node "$A5_ACTION_PATH/bin/agave5-preflight.mjs" "${args[@]}" --fail-on "$A5_FAIL_ON" --no-color || code=$?
         node "$A5_ACTION_PATH/bin/agave5-preflight.mjs" "${args[@]}" --fail-on none --format json --output agave5-preflight.json >/dev/null
         if [ -n "$A5_SARIF" ]; then
           node "$A5_ACTION_PATH/bin/agave5-preflight.mjs" "${args[@]}" --fail-on none --sarif --output "$A5_SARIF" >/dev/null
