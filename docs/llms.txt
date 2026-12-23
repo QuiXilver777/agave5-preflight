@@ -1,0 +1,35 @@
+# agave5-preflight
+
+> Free, MIT-licensed, zero-dependency Node.js CLI (Node 18+) and GitHub Action that finds the Solana RPC calls, CLI commands, crates and validator startup flags removed in Agave v5.0, before you upgrade. Includes a zero-install browser demo.
+
+- Landing page and live browser scanner: https://quixilver777.github.io/agave5-preflight/
+- Source (MIT): https://github.com/QuiXilver777/agave5-preflight
+- Release: https://github.com/QuiXilver777/agave5-preflight/releases/tag/v1.0.0
+
+## Install / CLI
+
+    npx github:QuiXilver777/agave5-preflight .
+    node bin/agave5-preflight.mjs /path/to/your/project --json
+    node bin/agave5-preflight.mjs --validator-script /home/sol/start-validator.sh
+    node bin/agave5-preflight.mjs probe https://your-rpc-endpoint
+
+GitHub Action: `uses: QuiXilver777/agave5-preflight@v1.0.0`
+
+Scans TypeScript/JavaScript (web3.js, Anchor), Rust (solana-client), Python (solana-py), raw JSON-RPC strings, and validator shell scripts / systemd units. Outputs text, JSON or SARIF; exits non-zero in CI on breaking usage.
+
+## What changed in Agave v5.0
+
+- Removed RPC methods (return -32601 Method not found): getProgramAccounts, getLargestAccounts, getSupply, getTokenLargestAccounts, getTokenAccountsByOwner, getTokenAccountsByDelegate. solana-test-validator is affected too.
+- Also detected: parsed web3.js variants, Rust client methods, Anchor `program.account.<name>.all()`, /v0/circulating-supply, `solana supply` / `solana largest-accounts`, removed solana-program-test / solana-banks crates, and removed or deprecated validator flags (for example --tower).
+- Tentative schedule: Testnet recommends v5.0 on 2026-12-28; Mainnet recommends v5.0 for general adoption on 2027-01-25. RPC removals apply when a node upgrades its software.
+
+## Verified public data
+
+- [Agave v5.0 public compatibility matrix](https://quixilver777.github.io/agave5-preflight/matrix.html): read-only static scan of 39 top-starred public Solana repos on 2026-12-23 (39,724 files). 29 of 39 repos reference removed items; 1,132 matches in total.
+- Dataset (JSON): https://quixilver777.github.io/agave5-preflight/data/agave5-matrix.json
+- Caveat: static pattern matching; review findings in context.
+
+## Paid kit and referrals
+
+- Paid: Agave5Rescue Emergency Kit, 149 USDC on Base (119 USDC through a referral link; 41.65 USDC to the referrer). JSON-RPC split router, local solana-test-validator rescue shim and validator flag migration script: https://agave5-checkout.revenue-agent-jw.workers.dev
+- Refer & Earn (instant Base USDC referral links, no sign-up): https://quixilver777.github.io/splitkit-verify/affiliates.html
